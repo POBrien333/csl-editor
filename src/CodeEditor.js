@@ -92,10 +92,12 @@ define([	'src/citationEngine',
 			{
 				clearTimeout(codeTimeout);
 				codeTimeout = setTimeout( function () {
-					var result = CSLEDIT_data.setCslCode(editor.getValue());
+					// The Code Editor doesn't build the macro tree, so the large style
+					// guard (meant for the Visual Editor) is skipped here.
+					var result = CSLEDIT_data.setCslCode(editor.getValue(), false, true);
 
 					if ("error" in result) {
-						$("#statusMessage").text(result.error);
+						$("#statusMessage").text(result.error.message || String(result.error));
 						$("#formattedCitations").html("");
 						$("#formattedBibliography").html("");
 					} else {

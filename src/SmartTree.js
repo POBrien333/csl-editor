@@ -122,6 +122,9 @@ define([	'src/uiConfig',
 
 				verifyTree();
 			});
+			treeElement.on("open_node.jstree", function (event, data) {
+				expandMacroLink(data.rslt.obj);
+			});
 			treeElement.on("select_node.jstree", function (event, ui) {
 				treeElement.jstree("set_focus");
 
@@ -298,18 +301,73 @@ define([	'src/uiConfig',
 				return;
 			}
 			
-			lastCslId = [macroNode.cslId];
-			
-			// add the macro's children to this node
-			$.each(macroNode.children, function (i, childNode) {
-				jsTreeData.children.push(
-					jsTreeDataFromCslData_inner(childNode, lastCslId, true, parentMacros));
-			});
+			if (options && options.lazyMacroLinks === false) {
+				// eager mode: inline the macro contents now (used by the unit tests)
+				lastCslId = [macroNode.cslId];
+				$.each(macroNode.children, function (i, childNode) {
+					jsTreeData.children.push(
+						jsTreeDataFromCslData_inner(childNode, lastCslId, true, parentMacros));
+				});
+				macroLinks.push({
+					instanceCslId : cslNode.cslId,
+					first: macroNode.cslId,
+					last: lastCslId[0]
+				});
+				return;
+			}
+
+			// Macro contents are built lazily, when the node is opened (see
+			// expandMacroLink). Inlining every macro call up front made APA and
+			// Chicago expand to ~300k tree nodes and hang the browser.
+			jsTreeData.attr["data-macro-name"] = macroName;
+			jsTreeData.attr["data-parent-macros"] = JSON.stringify(parentMacros);
+			if (macroNode.children && macroNode.children.length > 0) {
+				jsTreeData.children.push({
+					data : "…",
+					attr : { rel : "macroPlaceholder", macrolink : "true", "data-macro-pending" : "true" },
+					children : []
+				});
+			}
 
 			macroLinks.push({
-				instanceCslId : cslNode.cslId, 
+				instanceCslId : cslNode.cslId,
 				first: macroNode.cslId,
-				last: lastCslId[0]
+				last: macroNode.cslId + CSLEDIT_data.numNodes(macroNode) - 1
+			});
+		};
+
+		// True if this macro instance's contents haven't been built yet
+		var isMacroPending = function (treeNode) {
+			return treeNode.children('ul').children('li[data-macro-pending]').length > 0;
+		};
+
+		// Builds the contents of a lazily created macro instance node
+		var expandMacroLink = function (treeNode) {
+			var placeholder = treeNode.children('ul').children('li[data-macro-pending]'),
+				macroName = treeNode.attr("data-macro-name"),
+				parentMacros = JSON.parse(treeNode.attr("data-parent-macros") || "[]"),
+				macroNode;
+
+			if (placeholder.length === 0) {
+				return;
+			}
+
+			$.each(CSLEDIT_data.getNodesFromPath("style/macro"), function (i, node) {
+				if (new CSLEDIT_CslNode(node).getAttr("name") === macroName) {
+					macroNode = node;
+					return false;
+				}
+			});
+
+			treeElement.jstree('remove', placeholder);
+
+			if (typeof macroNode === "undefined") {
+				return;
+			}
+
+			$.each(macroNode.children, function (i, childNode) {
+				createSubTree(treeNode, i,
+					jsTreeDataFromCslData_inner(childNode, [macroNode.cslId], true, parentMacros));
 			});
 		};
 
@@ -390,6 +448,10 @@ define([	'src/uiConfig',
 			});
 			
 			parentNodes.each(function () {
+				// unexpanded instances are built from current data when opened
+				if (isMacroPending($(this))) {
+					return;
+				}
 				createSubTree($(this), position,
 					jsTreeDataFromCslData_inner(newNode, [id], true));
 			});
@@ -472,9 +534,16 @@ define([	'src/uiConfig',
 							$this.removeAttr("data-error");
 						}
 
+						$this.attr("data-macro-name", jsTreeData.attr["data-macro-name"]);
+						$this.attr("data-parent-macros", jsTreeData.attr["data-parent-macros"]);
+
 						$.each(jsTreeData.children, function (i, child) {
 							createSubTree($this, i, child);
 						});
+
+						if ($this.hasClass("jstree-open")) {
+							expandMacroLink($this);
+						}
 					}
 				});
 			}

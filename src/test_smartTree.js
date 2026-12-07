@@ -401,11 +401,11 @@ define(
 			'<macro name="macro2"><label></label></macro>' +
 			"</style>");
 
-		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, data: CSLEDIT_data});
+		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		styleTree.setCallbacks({ loaded : treeLoaded });
 		styleTree._setVerifyAllChanges(true);
 		
-		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, data: CSLEDIT_data});
+		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		citationTree.setCallbacks({ loaded : treeLoaded });
 		citationTree._setVerifyAllChanges(true);
 		
@@ -548,11 +548,11 @@ define(
 			'<citation><layout><text macro="macro1"></text></layout></citation>' +
 			"</style>");
 
-		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, data: CSLEDIT_data});
+		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		styleTree.setCallbacks({ loaded : treeLoaded });
 		styleTree._setVerifyAllChanges(true);
 		
-		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, data: CSLEDIT_data});
+		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		citationTree.setCallbacks({ loaded : treeLoaded });
 		citationTree._setVerifyAllChanges(true);
 		
@@ -708,11 +708,11 @@ define(
 			'<citation><layout><text macro="macro1"></text></layout></citation>' +
 			"</style>");
 
-		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, data: CSLEDIT_data});
+		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		styleTree.setCallbacks({ loaded : treeLoaded });
 		styleTree._setVerifyAllChanges(true);
 		
-		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, data: CSLEDIT_data});
+		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		citationTree.setCallbacks({ loaded : treeLoaded });
 		citationTree._setVerifyAllChanges(true);
 		
@@ -808,11 +808,11 @@ define(
 			'</layout></citation>' +
 			"</style>");
 
-		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, data: CSLEDIT_data});
+		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		styleTree.setCallbacks({ loaded : treeLoaded });
 		styleTree._setVerifyAllChanges(true);
 		
-		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, data: CSLEDIT_data});
+		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		citationTree.setCallbacks({ loaded : treeLoaded });
 		citationTree._setVerifyAllChanges(true);
 		
@@ -891,11 +891,11 @@ define(
 			'<citation><layout><text macro="macro1"></text></layout></citation>' +
 			"</style>");
 
-		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, data: CSLEDIT_data});
+		styleTree = CSLEDIT_SmartTree(styleTreeElement, ["style"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		styleTree.setCallbacks({ loaded : treeLoaded });
 		styleTree._setVerifyAllChanges(true);
 		
-		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, data: CSLEDIT_data});
+		citationTree = CSLEDIT_SmartTree(treeElement, ["style/citation"], {enableMacroLinks: true, lazyMacroLinks: false, data: CSLEDIT_data});
 		citationTree.setCallbacks({ loaded : treeLoaded });
 		citationTree._setVerifyAllChanges(true);
 		
